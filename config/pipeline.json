@@ -1,0 +1,260 @@
+{
+  "services": [
+    {
+      "name": "Брокерский бизнес",
+      "enabled": true,
+      "input_folder": "broker",
+      "files": [
+        {
+          "name": "rtsclients.xlsx",
+          "load_mode": "full",
+          "incremental_date_column": "actualdate",
+          "required_columns": [
+            "account",
+            "limit_type",
+            "open_pos_limit",
+            "cur",
+            "var_margin",
+            "cash_begin",
+            "actualdate",
+            "key"
+          ],
+          "not_null": [
+            "account",
+            "key",
+            "actualdate",
+            "cur"
+          ],
+          "unique": [
+            "key"
+          ],
+          "date_columns": [
+            "actualdate",
+            "operdate",
+            "partition_actualdate"
+          ],
+          "semantic_tables": {
+            "client_limits": [
+              "account",
+              "limit_type",
+              "last_open_pos_limit",
+              "open_pos_limit",
+              "plan_net_pos",
+              "cur_net_pos",
+              "cur_net_pos_forbids",
+              "cur_net_pos_foropenpos"
+            ],
+            "client_finance": [
+              "account",
+              "cur",
+              "var_margin_reserve",
+              "income",
+              "fee",
+              "fee_reserve",
+              "option_prem",
+              "var_margin",
+              "cash_begin"
+            ],
+            "technical": [
+              "account",
+              "kds",
+              "blocked",
+              "actualdate",
+              "key",
+              "operdate",
+              "partition_actualdate"
+            ]
+          }
+        },
+        {
+          "name": "rtscontract.xlsx",
+          "load_mode": "full",
+          "incremental_date_column": "actualdate",
+          "required_columns": [
+            "isin",
+            "class",
+            "cur",
+            "actualdate",
+            "key",
+            "mat_date",
+            "last_trade_date",
+            "trda_date",
+            "extb_price",
+            "step_price"
+          ],
+          "not_null": [
+            "isin",
+            "class",
+            "cur",
+            "actualdate",
+            "key"
+          ],
+          "unique": [
+            "key"
+          ],
+          "date_columns": [
+            "mat_date_beg",
+            "mat_date",
+            "last_trade_date",
+            "trda_date",
+            "actualdate",
+            "operdate",
+            "partition_actualdate"
+          ],
+          "semantic_tables": {
+            "contract_identity": [
+              "descrip",
+              "descrip_ext",
+              "instr_short",
+              "isin",
+              "class",
+              "contractgroupname",
+              "base_asset",
+              "prod_type",
+              "option_type"
+            ],
+            "contract_dates": [
+              "mat_date_beg",
+              "mat_date",
+              "last_trade_date",
+              "trda_date",
+              "till_mat_days",
+              "actualdate",
+              "operdate"
+            ],
+            "contract_prices": [
+              "extb_price",
+              "clearing_quote",
+              "lot",
+              "vol",
+              "price_min_step",
+              "step_price",
+              "last_p_2",
+              "close_p",
+              "cur"
+            ]
+          }
+        },
+        {
+          "name": "rtsparameters.xlsx",
+          "load_mode": "full",
+          "incremental_date_column": "actualdate",
+          "required_columns": [
+            "actualdate",
+            "currency",
+            "option_type",
+            "turnover",
+            "mat_date",
+            "contract_group_name",
+            "key",
+            "price_min_step",
+            "class",
+            "step_price"
+          ],
+          "not_null": [
+            "actualdate",
+            "currency",
+            "key",
+            "mat_date",
+            "class"
+          ],
+          "unique": [
+            "key"
+          ],
+          "date_columns": [
+            "actualdate",
+            "mat_date",
+            "operdate",
+            "partition_actualdate"
+          ],
+          "semantic_tables": {
+            "parameter_identity": [
+              "currency",
+              "option_type",
+              "contract_group_name",
+              "short_isin",
+              "contract_name",
+              "class",
+              "base_contract_code"
+            ],
+            "parameter_prices": [
+              "turnover",
+              "limit_up",
+              "strike",
+              "strike_step",
+              "limit_down",
+              "price_min_step",
+              "step_price"
+            ],
+            "parameter_risk": [
+              "im_buy",
+              "imp",
+              "imnp",
+              "open_pos_count",
+              "till_mat_days",
+              "contract_volume",
+              "actualdate",
+              "mat_date"
+            ]
+          }
+        },
+        {
+          "name": "rtsposition.xlsx",
+          "load_mode": "full",
+          "incremental_date_column": "actualdate",
+          "required_columns": [
+            "account",
+            "mat_date",
+            "price",
+            "curr",
+            "actualdate",
+            "key"
+          ],
+          "not_null": [
+            "account",
+            "actualdate",
+            "key",
+            "price",
+            "curr"
+          ],
+          "unique": [
+            "key"
+          ],
+          "date_columns": [
+            "mat_date",
+            "actualdate",
+            "operdate",
+            "partition_actualdate"
+          ],
+          "semantic_tables": {
+            "position_identity": [
+              "account",
+              "instr_short",
+              "mat_date",
+              "actualdate",
+              "key"
+            ],
+            "position_values": [
+              "open_net",
+              "cur_net",
+              "plan_net_pos_est",
+              "var_marg",
+              "eff_price",
+              "price",
+              "curr"
+            ],
+            "position_risk": [
+              "market_risk",
+              "market_risk1",
+              "market_risk2",
+              "lk1",
+              "lk2",
+              "actualdate",
+              "key"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
