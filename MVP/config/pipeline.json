@@ -1,0 +1,1033 @@
+{
+  "services": [
+    {
+      "name": "Внутренние модели",
+      "enabled": true,
+      "input_folder": "internal_models",
+      "files": [
+        {
+          "name": "calypso_live_trades.xlsx",
+          "load_mode": "full",
+          "incremental_date_column": "oper_date",
+          "required_columns": [
+            "trade_id",
+            "value_date",
+            "product_type",
+            "trade_date",
+            "book",
+            "tradestatus",
+            "oper_date"
+          ],
+          "not_null": [
+            "trade_id",
+            "value_date",
+            "product_type",
+            "trade_date",
+            "book",
+            "tradestatus",
+            "oper_date"
+          ],
+          "unique": [
+            "trade_id"
+          ],
+          "date_columns": [
+            "value_date",
+            "trade_date",
+            "maturity_date",
+            "oper_date"
+          ],
+          "semantic_tables": {
+            "identity": [
+              "trade_id",
+              "product_type",
+              "book",
+              "trade_date",
+              "maturity_date",
+              "tradestatus"
+            ],
+            "technical": [
+              "batch_ref",
+              "rep_part_num",
+              "oper_date",
+              "processed_ts"
+            ]
+          }
+        },
+        {
+          "name": "calypso_marketdataexportreport_vtb_allcurvesquotes2_202610261406.xlsx",
+          "load_mode": "full",
+          "incremental_date_column": "oper_date",
+          "required_columns": [
+            "name",
+            "quotetype",
+            "date",
+            "oper_date"
+          ],
+          "not_null": [
+            "name",
+            "date",
+            "oper_date"
+          ],
+          "unique": [],
+          "date_columns": [
+            "value_date",
+            "date"
+          ],
+          "semantic_tables": {
+            "identity": [
+              "name",
+              "itemtype",
+              "source",
+              "quotetype",
+              "isin",
+              "date"
+            ],
+            "technical": [
+              "batch_ref",
+              "rep_part_num",
+              "oper_date"
+            ]
+          }
+        },
+        {
+          "name": "calypso_marketdataexportreport_vtb_allcurvesquotes2_202610271235.xlsx",
+          "load_mode": "full",
+          "incremental_date_column": "oper_date",
+          "required_columns": [
+            "name",
+            "quotetype",
+            "date",
+            "oper_date"
+          ],
+          "not_null": [
+            "name",
+            "date",
+            "oper_date"
+          ],
+          "unique": [],
+          "date_columns": [
+            "value_date",
+            "date"
+          ],
+          "semantic_tables": {
+            "identity": [
+              "name",
+              "itemtype",
+              "source",
+              "quotetype",
+              "isin",
+              "date"
+            ],
+            "technical": [
+              "batch_ref",
+              "rep_part_num",
+              "oper_date"
+            ]
+          }
+        },
+        {
+          "name": "calypso_mrm_qrm_pao_check_livetrades_202610271058.xlsx",
+          "load_mode": "full",
+          "incremental_date_column": "oper_date",
+          "required_columns": [
+            "trade_id",
+            "product_type",
+            "tradestatus",
+            "book",
+            "trade_date",
+            "oper_date"
+          ],
+          "not_null": [
+            "trade_id",
+            "product_type",
+            "tradestatus",
+            "book",
+            "trade_date",
+            "oper_date"
+          ],
+          "unique": [
+            "trade_id"
+          ],
+          "date_columns": [
+            "value_date",
+            "trade_date",
+            "maturity_date"
+          ],
+          "semantic_tables": {
+            "identity": [
+              "trade_id",
+              "product_id",
+              "product_type",
+              "book",
+              "trade_date",
+              "maturity_date"
+            ],
+            "technical": [
+              "batch_ref",
+              "rep_part_num",
+              "oper_date"
+            ]
+          }
+        },
+        {
+          "name": "calypso_mrm_qrm_pao_check_livetrades_202610271404.xlsx",
+          "load_mode": "full",
+          "incremental_date_column": "oper_date",
+          "required_columns": [
+            "trade_id",
+            "product_type",
+            "tradestatus",
+            "book",
+            "trade_date",
+            "oper_date"
+          ],
+          "not_null": [
+            "trade_id",
+            "product_type",
+            "tradestatus",
+            "book",
+            "trade_date",
+            "oper_date"
+          ],
+          "unique": [
+            "trade_id"
+          ],
+          "date_columns": [
+            "value_date",
+            "trade_date",
+            "maturity_date"
+          ],
+          "semantic_tables": {
+            "identity": [
+              "trade_id",
+              "product_id",
+              "product_type",
+              "book",
+              "trade_date",
+              "maturity_date"
+            ],
+            "technical": [
+              "batch_ref",
+              "rep_part_num",
+              "oper_date"
+            ]
+          }
+        },
+        {
+          "name": "calypso_pao_mortage_amortization_202610271034.xlsx",
+          "load_mode": "full",
+          "incremental_date_column": "oper_date",
+          "required_columns": [
+            "position_date",
+            "calypso_id",
+            "amortization_date",
+            "oper_date"
+          ],
+          "not_null": [
+            "calypso_id",
+            "amortization_date",
+            "oper_date"
+          ],
+          "unique": [],
+          "date_columns": [
+            "value_date",
+            "position_date",
+            "amortization_date"
+          ],
+          "semantic_tables": {
+            "identity": [
+              "calypso_id",
+              "position_date",
+              "amortization_date"
+            ],
+            "technical": [
+              "batch_ref",
+              "rep_part_num",
+              "oper_date",
+              "processed_ts"
+            ]
+          }
+        },
+        {
+          "name": "calypso_repo_trades_202610271218.xlsx",
+          "load_mode": "full",
+          "incremental_date_column": "oper_date",
+          "required_columns": [
+            "trade_id",
+            "product_type",
+            "trade_date",
+            "repo_start_date",
+            "repo_end_date",
+            "book",
+            "oper_date"
+          ],
+          "not_null": [
+            "trade_id",
+            "product_type",
+            "trade_date",
+            "repo_start_date",
+            "repo_end_date",
+            "book",
+            "oper_date"
+          ],
+          "unique": [
+            "trade_id"
+          ],
+          "date_columns": [
+            "value_date",
+            "trade_date",
+            "repo_start_date",
+            "repo_end_date"
+          ],
+          "semantic_tables": {
+            "identity": [
+              "trade_id",
+              "product_type",
+              "product_code_isin",
+              "trade_date",
+              "repo_start_date",
+              "repo_end_date"
+            ],
+            "technical": [
+              "batch_ref",
+              "rep_part_num",
+              "oper_date"
+            ]
+          }
+        },
+        {
+          "name": "calypso_riskmeasure_0918_202610271108.xlsx",
+          "load_mode": "full",
+          "incremental_date_column": "oper_date",
+          "required_columns": [
+            "riskmeasureelementid",
+            "riskmeasure",
+            "report",
+            "oper_date"
+          ],
+          "not_null": [
+            "riskmeasureelementid",
+            "oper_date"
+          ],
+          "unique": [],
+          "date_columns": [],
+          "semantic_tables": {
+            "identity": [
+              "riskmeasureelementid",
+              "riskmeasure",
+              "report"
+            ],
+            "technical": [
+              "batch_ref",
+              "rep_part_num",
+              "oper_date"
+            ]
+          }
+        },
+        {
+          "name": "calypso_riskmeasureelement_0918_202610271120.xlsx",
+          "load_mode": "full",
+          "incremental_date_column": "oper_date",
+          "required_columns": [
+            "id",
+            "name",
+            "oper_date"
+          ],
+          "not_null": [
+            "id",
+            "name",
+            "oper_date"
+          ],
+          "unique": [
+            "id"
+          ],
+          "date_columns": [],
+          "semantic_tables": {
+            "identity": [
+              "id",
+              "name"
+            ],
+            "technical": [
+              "batch_ref",
+              "rep_part_num",
+              "oper_date"
+            ]
+          }
+        },
+        {
+          "name": "calypso_rmdataitems_0918_202610271214.xlsx",
+          "load_mode": "full",
+          "incremental_date_column": "oper_date",
+          "required_columns": [
+            "valuedate",
+            "tradeid",
+            "elementid",
+            "value",
+            "oper_date"
+          ],
+          "not_null": [
+            "tradeid",
+            "elementid",
+            "value",
+            "oper_date"
+          ],
+          "unique": [],
+          "date_columns": [
+            "valuedate"
+          ],
+          "semantic_tables": {
+            "identity": [
+              "tradeid",
+              "elementid",
+              "value"
+            ],
+            "technical": [
+              "batch_ref",
+              "rep_part_num",
+              "oper_date"
+            ]
+          }
+        },
+        {
+          "name": "calypso_trade_202610271224.xlsx",
+          "load_mode": "full",
+          "incremental_date_column": "tradedate",
+          "required_columns": [
+            "id",
+            "bookid",
+            "tradestatus",
+            "producttype",
+            "tradedate"
+          ],
+          "not_null": [
+            "id",
+            "bookid",
+            "producttype",
+            "tradedate"
+          ],
+          "unique": [
+            "id"
+          ],
+          "date_columns": [
+            "value_date",
+            "tradedate",
+            "maturitydate",
+            "tradesettledate"
+          ],
+          "semantic_tables": {
+            "identity": [
+              "id",
+              "bookid",
+              "producttype",
+              "productcodeisin",
+              "tradedate",
+              "maturitydate"
+            ],
+            "technical": [
+              "batch_ref",
+              "rep_part_num",
+              "processed_ts"
+            ]
+          }
+        },
+        {
+          "name": "calypso_trade_202610271349.xlsx",
+          "load_mode": "full",
+          "incremental_date_column": "tradedate",
+          "required_columns": [
+            "id",
+            "bookid",
+            "tradestatus",
+            "producttype",
+            "tradedate"
+          ],
+          "not_null": [
+            "id",
+            "bookid",
+            "producttype",
+            "tradedate"
+          ],
+          "unique": [
+            "id"
+          ],
+          "date_columns": [
+            "value_date",
+            "tradedate",
+            "maturitydate",
+            "tradesettledate"
+          ],
+          "semantic_tables": {
+            "identity": [
+              "id",
+              "bookid",
+              "producttype",
+              "productcodeisin",
+              "tradedate",
+              "maturitydate"
+            ],
+            "technical": [
+              "batch_ref",
+              "rep_part_num",
+              "processed_ts"
+            ]
+          }
+        },
+        {
+          "name": "calypso_vtb_securities_positions_202610271244.xlsx",
+          "load_mode": "full",
+          "incremental_date_column": "oper_date",
+          "required_columns": [
+            "position_id",
+            "book",
+            "product_type",
+            "position_quantity",
+            "oper_date"
+          ],
+          "not_null": [
+            "position_id",
+            "book",
+            "product_type",
+            "oper_date"
+          ],
+          "unique": [
+            "position_id"
+          ],
+          "date_columns": [
+            "value_date",
+            "maturity_date",
+            "trade_settle_date",
+            "oper_date"
+          ],
+          "semantic_tables": {
+            "identity": [
+              "position_id",
+              "book",
+              "product_type",
+              "product_code_isin",
+              "position_quantity",
+              "maturity_date"
+            ],
+            "technical": [
+              "batch_ref",
+              "rep_part_num",
+              "oper_date",
+              "processed_ts"
+            ]
+          }
+        },
+        {
+          "name": "cbonds_trading_grounds_202610221707.xlsx",
+          "load_mode": "full",
+          "incremental_date_column": "operdate",
+          "required_columns": [
+            "id",
+            "name_eng",
+            "currency",
+            "operdate"
+          ],
+          "not_null": [
+            "id",
+            "operdate"
+          ],
+          "unique": [
+            "id"
+          ],
+          "date_columns": [
+            "operdate"
+          ],
+          "semantic_tables": {
+            "identity": [
+              "id",
+              "name_eng",
+              "name_rus",
+              "country",
+              "currency",
+              "mic"
+            ],
+            "technical": [
+              "id",
+              "row_hash",
+              "operdate"
+            ]
+          }
+        },
+        {
+          "name": "cbonds_tradings_stocks_202610221644.xlsx",
+          "load_mode": "full",
+          "incremental_date_column": "operdate",
+          "required_columns": [
+            "id",
+            "isin",
+            "currency_name",
+            "open_price",
+            "last_price",
+            "min_price",
+            "max_price",
+            "overturn",
+            "trading_date",
+            "operdate"
+          ],
+          "not_null": [
+            "id",
+            "isin",
+            "trading_date",
+            "operdate"
+          ],
+          "unique": [
+            "id"
+          ],
+          "date_columns": [
+            "trading_date",
+            "operdate"
+          ],
+          "semantic_tables": {
+            "identity": [
+              "id",
+              "isin",
+              "emitent_id",
+              "currency_name",
+              "trading_date"
+            ],
+            "technical": [
+              "id",
+              "row_hash",
+              "operdate"
+            ]
+          }
+        },
+        {
+          "name": "rudata_ratingshistory_202610271258.xlsx",
+          "load_mode": "full",
+          "incremental_date_column": "load_date",
+          "required_columns": [
+            "isin",
+            "rating_agency",
+            "rating_code",
+            "dt",
+            "load_date"
+          ],
+          "not_null": [
+            "rating_agency",
+            "rating_code",
+            "dt",
+            "load_date"
+          ],
+          "unique": [],
+          "date_columns": [
+            "dt",
+            "load_date"
+          ],
+          "semantic_tables": {
+            "identity": [
+              "isin",
+              "inn",
+              "rating_agency",
+              "rating_code",
+              "dt"
+            ],
+            "technical": [
+              "load_date"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Брокерский бизнес",
+      "enabled": true,
+      "input_folder": "broker",
+      "files": [
+        {
+          "name": "rtsclients.xlsx",
+          "load_mode": "full",
+          "incremental_date_column": "actualdate",
+          "required_columns": [
+            "account",
+            "limit_type",
+            "open_pos_limit",
+            "cur",
+            "var_margin",
+            "cash_begin",
+            "actualdate",
+            "key"
+          ],
+          "not_null": [
+            "account",
+            "key",
+            "actualdate",
+            "cur"
+          ],
+          "unique": [
+            "key"
+          ],
+          "date_columns": [
+            "actualdate",
+            "operdate",
+            "partition_actualdate"
+          ],
+          "semantic_tables": {
+            "client_limits": [
+              "account",
+              "limit_type",
+              "last_open_pos_limit",
+              "open_pos_limit",
+              "plan_net_pos",
+              "cur_net_pos",
+              "cur_net_pos_forbids",
+              "cur_net_pos_foropenpos"
+            ],
+            "client_finance": [
+              "account",
+              "cur",
+              "var_margin_reserve",
+              "income",
+              "fee",
+              "fee_reserve",
+              "option_prem",
+              "var_margin",
+              "cash_begin"
+            ],
+            "technical": [
+              "account",
+              "kds",
+              "blocked",
+              "actualdate",
+              "key",
+              "operdate",
+              "partition_actualdate"
+            ]
+          }
+        },
+        {
+          "name": "rtscontract.xlsx",
+          "load_mode": "full",
+          "incremental_date_column": "actualdate",
+          "required_columns": [
+            "isin",
+            "class",
+            "cur",
+            "actualdate",
+            "key",
+            "mat_date",
+            "last_trade_date",
+            "trda_date",
+            "extb_price",
+            "step_price"
+          ],
+          "not_null": [
+            "isin",
+            "class",
+            "cur",
+            "actualdate",
+            "key"
+          ],
+          "unique": [
+            "key"
+          ],
+          "date_columns": [
+            "mat_date_beg",
+            "mat_date",
+            "last_trade_date",
+            "trda_date",
+            "actualdate",
+            "operdate",
+            "partition_actualdate"
+          ],
+          "semantic_tables": {
+            "contract_identity": [
+              "descrip",
+              "descrip_ext",
+              "instr_short",
+              "isin",
+              "class",
+              "contractgroupname",
+              "base_asset",
+              "prod_type",
+              "option_type"
+            ],
+            "contract_dates": [
+              "mat_date_beg",
+              "mat_date",
+              "last_trade_date",
+              "trda_date",
+              "till_mat_days",
+              "actualdate",
+              "operdate"
+            ],
+            "contract_prices": [
+              "extb_price",
+              "clearing_quote",
+              "lot",
+              "vol",
+              "price_min_step",
+              "step_price",
+              "last_p_2",
+              "close_p",
+              "cur"
+            ]
+          }
+        },
+        {
+          "name": "rtsparameters.xlsx",
+          "load_mode": "full",
+          "incremental_date_column": "actualdate",
+          "required_columns": [
+            "actualdate",
+            "currency",
+            "option_type",
+            "turnover",
+            "mat_date",
+            "contract_group_name",
+            "key",
+            "price_min_step",
+            "class",
+            "step_price"
+          ],
+          "not_null": [
+            "actualdate",
+            "currency",
+            "key",
+            "mat_date",
+            "class"
+          ],
+          "unique": [
+            "key"
+          ],
+          "date_columns": [
+            "actualdate",
+            "mat_date",
+            "operdate",
+            "partition_actualdate"
+          ],
+          "semantic_tables": {
+            "parameter_identity": [
+              "currency",
+              "option_type",
+              "contract_group_name",
+              "short_isin",
+              "contract_name",
+              "class",
+              "base_contract_code"
+            ],
+            "parameter_prices": [
+              "turnover",
+              "limit_up",
+              "strike",
+              "strike_step",
+              "limit_down",
+              "price_min_step",
+              "step_price"
+            ],
+            "parameter_risk": [
+              "im_buy",
+              "imp",
+              "imnp",
+              "open_pos_count",
+              "till_mat_days",
+              "contract_volume",
+              "actualdate",
+              "mat_date"
+            ]
+          }
+        },
+        {
+          "name": "rtsposition.xlsx",
+          "load_mode": "full",
+          "incremental_date_column": "actualdate",
+          "required_columns": [
+            "account",
+            "mat_date",
+            "price",
+            "curr",
+            "actualdate",
+            "key"
+          ],
+          "not_null": [
+            "account",
+            "actualdate",
+            "key",
+            "price",
+            "curr"
+          ],
+          "unique": [
+            "key"
+          ],
+          "date_columns": [
+            "mat_date",
+            "actualdate",
+            "operdate",
+            "partition_actualdate"
+          ],
+          "semantic_tables": {
+            "position_identity": [
+              "account",
+              "instr_short",
+              "mat_date",
+              "actualdate",
+              "key"
+            ],
+            "position_values": [
+              "open_net",
+              "cur_net",
+              "plan_net_pos_est",
+              "var_marg",
+              "eff_price",
+              "price",
+              "curr"
+            ],
+            "position_risk": [
+              "market_risk",
+              "market_risk1",
+              "market_risk2",
+              "lk1",
+              "lk2",
+              "actualdate",
+              "key"
+            ]
+          }
+        },
+        {
+          "name": "tradings_stocks_cl.xlsx",
+          "load_mode": "full",
+          "incremental_date_column": "trading_date",
+          "required_columns": [
+            "id",
+            "isin",
+            "currency_name",
+            "open_price",
+            "last_price",
+            "min_price",
+            "max_price",
+            "overturn",
+            "trading_date",
+            "operdate"
+          ],
+          "not_null": [
+            "id",
+            "isin",
+            "currency_name",
+            "open_price",
+            "last_price",
+            "min_price",
+            "max_price",
+            "overturn",
+            "trading_date",
+            "operdate"
+          ],
+          "unique": [
+            "id",
+            "row_hash"
+          ],
+          "date_columns": [
+            "trading_date",
+            "trading_time",
+            "update_time",
+            "operdate"
+          ],
+          "semantic_tables": {
+            "stock_identity": [
+              "id",
+              "isin",
+              "emitent_id",
+              "emitent_name_eng",
+              "emitent_name_rus",
+              "place_id",
+              "place_name_eng",
+              "place_name_rus",
+              "currency_name",
+              "trading_date",
+              "operdate"
+            ],
+            "stock_prices": [
+              "id",
+              "isin",
+              "open_price",
+              "last_price",
+              "min_price",
+              "max_price",
+              "buying_quote",
+              "selling_quote",
+              "overturn",
+              "overturn_rur",
+              "trading_date"
+            ],
+            "stock_technical": [
+              "id",
+              "row_hash",
+              "trading_time",
+              "update_time",
+              "operdate"
+            ]
+          }
+        },
+        {
+          "name": "trandings_stocks.xlsx",
+          "load_mode": "full",
+          "incremental_date_column": "trading_date",
+          "required_columns": [
+            "id",
+            "isin",
+            "currency_name",
+            "open_price",
+            "last_price",
+            "min_price",
+            "max_price",
+            "overturn",
+            "trading_date",
+            "operdate"
+          ],
+          "not_null": [
+            "id",
+            "isin",
+            "trading_date",
+            "operdate"
+          ],
+          "unique": [
+            "id"
+          ],
+          "date_columns": [
+            "trading_date",
+            "trading_time",
+            "update_time",
+            "operdate"
+          ],
+          "semantic_tables": {
+            "stock_identity": [
+              "id",
+              "isin",
+              "emitent_id",
+              "emitent_name_eng",
+              "emitent_name_rus",
+              "place_id",
+              "place_name_eng",
+              "place_name_rus",
+              "currency_name",
+              "trading_date",
+              "operdate"
+            ],
+            "stock_prices": [
+              "id",
+              "isin",
+              "open_price",
+              "last_price",
+              "min_price",
+              "max_price",
+              "buying_quote",
+              "selling_quote",
+              "overturn",
+              "overturn_rur",
+              "trading_date"
+            ],
+            "stock_technical": [
+              "id",
+              "row_hash",
+              "trading_time",
+              "update_time",
+              "operdate"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
